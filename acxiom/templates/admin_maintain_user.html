@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Maintain User</h4>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.admin_home') }}">Home</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-3 border rounded">
+            <div class="fw-semibold mb-2">Membership</div>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary" href="{{ url_for('memberships.membership_add') }}">Add</a>
+              <a class="btn btn-outline-primary" href="{{ url_for('memberships.membership_update') }}">Update</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 border rounded">
+            <div class="fw-semibold mb-2">User Management</div>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary" href="{{ url_for('admin.admin_user_add') }}">Add</a>
+              <a class="btn btn-outline-primary" href="{{ url_for('admin.admin_user_update_search') }}">Update</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

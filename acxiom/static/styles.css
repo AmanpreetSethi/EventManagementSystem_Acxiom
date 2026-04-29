@@ -1,0 +1,116 @@
+/* Theme tuned to match provided EMS mockups */
+:root{
+  --ems-bg: #d3d3d3;
+  --ems-panel: #cfcfcf;
+  --ems-blue: #2f5fa7;
+  --ems-blue-2: #3f73bf;
+  --ems-btn: #3f6fbb;
+  --ems-btn-border: #295291;
+  --ems-soft: #e9eef6;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--ems-bg) !important;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(0deg, var(--ems-blue) 0%, var(--ems-blue-2) 100%) !important;
+}
+.navbar .navbar-brand {
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Panels */
+.card {
+  border-radius: 8px;
+  border: 1px solid #b2b2b2;
+  background: var(--ems-panel);
+  box-shadow: none !important;
+}
+.card .card-body{
+  background: transparent;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 10px;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-weight: 500;
+}
+.btn-primary{
+  background: linear-gradient(180deg, #4c79c5 0%, var(--ems-btn) 100%) !important;
+  border-color: var(--ems-btn-border) !important;
+  color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus{
+  background: linear-gradient(180deg, #3f6fbb 0%, #2d5ba1 100%) !important;
+  border-color: #1f467c !important;
+}
+.btn-outline-primary{
+  color: #fff !important;
+  border-color: #284e8a !important;
+  background: #406fb8 !important;
+}
+.btn-outline-primary:hover{
+  background: #2f5fa7 !important;
+  color: #fff !important;
+}
+.btn-outline-light{
+  border-color: rgba(255,255,255,.7) !important;
+}
+
+/* Inputs */
+.form-control, .form-select{
+  border-radius: 8px;
+  border: 1px solid #9fb6dd;
+  background: linear-gradient(180deg, #acc6e8 0%, #8fb3de 100%);
+  color: #111;
+}
+.form-control:focus, .form-select:focus{
+  border-color: #3e70ba;
+  box-shadow: 0 0 0 .2rem rgba(62,112,186,.2);
+  background: #b6cfef;
+}
+.form-label{
+  display: inline-block;
+  background: #3f6fbb;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  min-width: 110px;
+  text-align: center;
+  border: 1px solid #315790;
+}
+
+/* Alerts look closer to simple UI */
+.alert{
+  border-radius: 10px;
+}
+
+/* Tables */
+.table{
+  --bs-table-bg: transparent;
+}
+.table thead th{
+  background: #406fb8;
+  color: #fff;
+  border-bottom: 0;
+}
+
+/* Section headers similar to mock blue bars */
+h4{
+  background: linear-gradient(180deg, #a9c5e7 0%, #8fb3de 100%);
+  border: 1px solid #6f97c8;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.navbar .btn{
+  border-radius: 9px;
+  padding: 4px 10px;
+}
+

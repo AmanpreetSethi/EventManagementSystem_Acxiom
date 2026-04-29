@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-3">Maintenance Menu (Admin access only)</h4>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{{ url_for('memberships.membership_add') }}">Add Membership (Vendor)</a>
+        <a class="btn btn-primary" href="{{ url_for('memberships.membership_update') }}">Update Membership (Vendor)</a>
+        <button class="btn btn-outline-secondary" disabled>Add/Update Users (placeholder)</button>
+        <button class="btn btn-outline-secondary" disabled>Vendor Management (placeholder)</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

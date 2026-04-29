@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="mb-3 text-center">Update</h4>
+          <div class="text-muted small mb-3">State will change (radio buttons: only one can be selected).</div>
+
+          <form method="post" action="{{ url_for('shop.vendor_order_update_post', order_id=order['id']) }}">
+            <div class="p-3 border rounded bg-light">
+              {% set s = order['status'] %}
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="status" id="r1" value="received" {% if s=='received' %}checked{% endif %} />
+                <label class="form-check-label" for="r1">Recieved</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="status" id="r2" value="ready" {% if s=='ready' %}checked{% endif %} />
+                <label class="form-check-label" for="r2">Ready for Shipping</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="status" id="r3" value="out_for_delivery" {% if s=='out_for_delivery' %}checked{% endif %} />
+                <label class="form-check-label" for="r3">Out For Delivery</label>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+              <a class="btn btn-outline-secondary" href="{{ url_for('shop.vendor_product_status') }}">Back</a>
+              <button class="btn btn-primary" type="submit">Update</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

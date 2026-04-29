@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Add Item / View Product</h4>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('shop.vendor_home') }}">Home</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('shop.vendor_product_status') }}">Product Status</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('shop.vendor_requests') }}">Request Item</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('shop.vendor_items') }}">View Product</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="mb-3">Add The Product</h5>
+          <form method="post" action="{{ url_for('shop.vendor_item_add') }}" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input class="form-control" name="name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Product Price</label>
+              <input class="form-control" name="price" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Product Image</label>
+              <input class="form-control" name="image_url" placeholder="Image URL (optional)" />
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Add The Product</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Product Image</th>
+                  <th>Product Name</th>
+                  <th>Product Price</th>
+                  <th>Active</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in products %}
+                  <tr>
+                    <td class="text-muted">Image</td>
+                    <td>{{ p['name'] }}</td>
+                    <td>₹{{ p['price'] }}</td>
+                    <td>{{ 'Yes' if p['is_active'] else 'No' }}</td>
+                    <td class="text-end d-flex justify-content-end gap-2">
+                      <form method="post" action="{{ url_for('shop.vendor_item_delete') }}">
+                        <input type="hidden" name="product_id" value="{{ p['id'] }}" />
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                      </form>
+                      <form method="post" action="{{ url_for('shop.vendor_item_toggle') }}">
+                        <input type="hidden" name="product_id" value="{{ p['id'] }}" />
+                        <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+                {% if not products %}
+                  <tr><td colspan="5" class="text-muted">No products yet.</td></tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+          <div class="text-muted small">Update toggles Active Yes/No (checkbox rule: checked = yes, unchecked = no).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

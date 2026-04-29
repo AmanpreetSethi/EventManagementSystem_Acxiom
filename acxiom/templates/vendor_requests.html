@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Request Item</h4>
+    <a class="btn btn-outline-secondary" href="{{ url_for('shop.vendor_home') }}">Home</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if not requests %}
+        <div class="alert alert-warning mb-0">No requests.</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>User</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in requests %}
+                <tr>
+                  <td>{{ r['item_name'] }}</td>
+                  <td>{{ r['username'] }}</td>
+                  <td>{{ r['details'] }}</td>
+                  <td>{{ r['status'] }}</td>
+                  <td class="text-end">
+                    {% if r['status']=='open' %}
+                      <form method="post" action="{{ url_for('shop.vendor_requests_close') }}">
+                        <input type="hidden" name="req_id" value="{{ r['id'] }}" />
+                        <button class="btn btn-sm btn-outline-primary" type="submit">Close</button>
+                      </form>
+                    {% else %}
+                      <span class="text-muted">Closed</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

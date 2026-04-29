@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0">Products</h4>
+      <div class="text-muted small">{{ vendor['name'] }}</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{{ url_for('shop.user_vendors', category=vendor['category']) }}">Back</a>
+      <a class="btn btn-primary" href="{{ url_for('shop.cart_view') }}">Cart</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    {% for p in products %}
+      <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fw-semibold">{{ p['name'] }}</div>
+            <div class="text-muted small mb-3">Price: ₹{{ p['price'] }}</div>
+            <form method="post" action="{{ url_for('shop.cart_add') }}">
+              <input type="hidden" name="product_id" value="{{ p['id'] }}" />
+              <button class="btn btn-primary btn-sm" type="submit">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% if not products %}
+      <div class="col-12">
+        <div class="alert alert-warning">No active products available.</div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+

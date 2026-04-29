@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-4 text-center">Welcome Admin</h4>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a class="btn btn-primary" href="{{ url_for('admin.maintain_user') }}">Maintain User</a>
+        <a class="btn btn-primary" href="{{ url_for('admin.maintain_vendor') }}">Maintain Vendor</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

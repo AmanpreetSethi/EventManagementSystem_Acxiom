@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="mb-3">Update User: {{ u['username'] }} ({{ u['role'] }})</h4>
+          <form method="post" action="{{ url_for('admin.admin_user_update_save') }}" novalidate>
+            <input type="hidden" name="user_id" value="{{ u['id'] }}" />
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input class="form-control" name="name" value="{{ profile['name'] if profile else '' }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" name="email" value="{{ profile['email'] if profile else '' }}" required />
+              </div>
+              {% if u['role'] == 'vendor' %}
+                <div class="col-md-6">
+                  <label class="form-label">Category</label>
+                  {% set c = profile['category'] if profile else '' %}
+                  <select class="form-select" name="category" required>
+                    <option value="Catering" {% if c=='Catering' %}selected{% endif %}>Catering</option>
+                    <option value="Florist" {% if c=='Florist' %}selected{% endif %}>Florist</option>
+                    <option value="Decoration" {% if c=='Decoration' %}selected{% endif %}>Decoration</option>
+                    <option value="Lighting" {% if c=='Lighting' %}selected{% endif %}>Lighting</option>
+                  </select>
+                </div>
+              {% endif %}
+              <div class="col-md-6">
+                <label class="form-label">New Password (optional)</label>
+                <input class="form-control" type="password" name="password" />
+              </div>
+            </div>
+            <div class="mt-4 d-flex justify-content-between">
+              <a class="btn btn-outline-secondary" href="{{ url_for('admin.admin_home') }}">Back</a>
+              <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

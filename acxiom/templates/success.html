@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4 text-center">
+          <div class="mb-2">PopUp</div>
+          <h4 class="mb-3">THANK YOU</h4>
+          <div class="badge text-bg-primary px-3 py-2 mb-3">Total Amount: ₹{{ order['total_amount'] }}</div>
+
+          <div class="row g-3 text-start mt-2">
+            <div class="col-6"><div class="fw-semibold">Name</div><div class="text-muted">{{ order['customer_name'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">Number</div><div class="text-muted">{{ order['customer_number'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">E-mail</div><div class="text-muted">{{ order['customer_email'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">Payment Method</div><div class="text-muted">{{ order['payment_method']|upper }}</div></div>
+            <div class="col-6"><div class="fw-semibold">Address</div><div class="text-muted">{{ order['address'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">State</div><div class="text-muted">{{ order['state'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">City</div><div class="text-muted">{{ order['city'] }}</div></div>
+            <div class="col-6"><div class="fw-semibold">PinCode</div><div class="text-muted">{{ order['pincode'] }}</div></div>
+          </div>
+
+          <div class="mt-4">
+            <a class="btn btn-primary" href="{{ url_for('shop.user_vendors') }}">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

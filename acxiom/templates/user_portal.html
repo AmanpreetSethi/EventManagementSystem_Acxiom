@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-3 text-center">WELCOME USER</h4>
+      <form class="row g-2 align-items-end mb-3" method="get" action="{{ url_for('shop.user_vendors') }}">
+        <div class="col-md-4">
+          <label class="form-label">Category (Drop Down)</label>
+          <select class="form-select" name="category">
+            {% set c = category or '' %}
+            <option value="" {% if not c %}selected{% endif %}>All</option>
+            <option value="Catering" {% if c=='Catering' %}selected{% endif %}>Catering</option>
+            <option value="Florist" {% if c=='Florist' %}selected{% endif %}>Florist</option>
+            <option value="Decoration" {% if c=='Decoration' %}selected{% endif %}>Decoration</option>
+            <option value="Lighting" {% if c=='Lighting' %}selected{% endif %}>Lighting</option>
+          </select>
+        </div>
+        <div class="col-md-8 d-flex gap-2 flex-wrap">
+          <a class="btn btn-primary" href="{{ url_for('shop.user_vendors', category=category or '') }}">Vendor</a>
+          <a class="btn btn-primary" href="{{ url_for('shop.cart_view') }}">Cart</a>
+          <a class="btn btn-primary" href="{{ url_for('shop.user_request_item') }}">Guest List</a>
+          <a class="btn btn-primary" href="{{ url_for('shop.user_order_status') }}">Order Status</a>
+        </div>
+      </form>
+      <div class="text-muted small">
+        Note: Guest List is a placeholder here; your screenshots mainly show navigation buttons.
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

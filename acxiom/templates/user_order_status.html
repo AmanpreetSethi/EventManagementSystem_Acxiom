@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">User Order Status</h4>
+    <a class="btn btn-outline-secondary" href="{{ url_for('shop.user_portal') }}">Home</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if not orders %}
+        <div class="alert alert-warning mb-0">No orders yet.</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>E-mail</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in orders %}
+                <tr>
+                  <td>{{ o['customer_name'] }}</td>
+                  <td>{{ o['customer_email'] }}</td>
+                  <td>{{ o['address'] }}</td>
+                  <td>
+                    {% if o['status']=='received' %}Recieved{% elif o['status']=='ready' %}Ready for Shipping{% elif o['status']=='out_for_delivery' %}Out For Delivery{% else %}Cancelled{% endif %}
+                  </td>
+                  <td>₹{{ o['total_amount'] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

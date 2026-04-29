@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="mb-3 text-center">CheckOut</h4>
+          <form method="post" action="{{ url_for('shop.checkout_post') }}" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input class="form-control" name="customer_name" value="{{ (form and form.get('customer_name')) or (profile['name'] if profile else '') }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Number</label>
+                <input class="form-control" name="customer_number" value="{{ (form and form.get('customer_number')) or '' }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">E-mail</label>
+                <input class="form-control" type="email" name="customer_email" value="{{ (form and form.get('customer_email')) or (profile['email'] if profile else '') }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Payment Method (Drop Down)</label>
+                {% set pm = (form and form.get('payment_method')) or (payment_method or 'cash') %}
+                <select class="form-select" name="payment_method" required>
+                  <option value="cash" {% if pm=='cash' %}selected{% endif %}>Cash</option>
+                  <option value="upi" {% if pm=='upi' %}selected{% endif %}>UPI</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Address</label>
+                <input class="form-control" name="address" value="{{ (form and form.get('address')) or '' }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">State</label>
+                <input class="form-control" name="state" value="{{ (form and form.get('state')) or '' }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">City</label>
+                <input class="form-control" name="city" value="{{ (form and form.get('city')) or '' }}" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Pin Code</label>
+                <input class="form-control" name="pincode" value="{{ (form and form.get('pincode')) or '' }}" required />
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+              <a class="btn btn-outline-secondary" href="{{ url_for('shop.cart_view') }}">Back</a>
+              <button class="btn btn-primary" type="submit">Order Now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

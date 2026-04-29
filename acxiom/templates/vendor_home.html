@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card shadow-sm">
+    <div class="card-body text-center">
+      <h4 class="mb-4">Welcome Vendor</h4>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a class="btn btn-primary" href="{{ url_for('shop.vendor_items') }}">Your Item</a>
+        <a class="btn btn-primary" href="{{ url_for('shop.vendor_items') }}">Add New Item</a>
+        <button class="btn btn-outline-primary" disabled>Transection</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
